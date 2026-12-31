@@ -4,8 +4,8 @@ import com.intellij.openapi.options.ConfigurationException
 import com.intellij.openapi.options.SearchableConfigurable
 import com.intellij.openapi.ui.ComboBox
 import com.intellij.ui.components.JBCheckBox
-import com.intellij.ui.components.JBTextField
 import com.intellij.ui.components.JBTabbedPane
+import com.intellij.ui.components.JBTextField
 import com.intellij.ui.dsl.builder.AlignX
 import com.intellij.ui.dsl.builder.panel
 import java.text.ParseException
@@ -22,8 +22,7 @@ internal class SpectrumConfigurable : SearchableConfigurable {
     override fun getId() = "dev.indentspectrum.settings"
     override fun getDisplayName() = "Indent Spectrum"
 
-    override fun createComponent(): JComponent =
-        SettingsForm().also { form = it }.component
+    override fun createComponent(): JComponent = SettingsForm().also { form = it }.component
 
     override fun reset() {
         form?.load(SpectrumSettings.get().state)
@@ -72,11 +71,13 @@ private class SettingsForm {
         }
         row { cell(preview).align(AlignX.FILL) }
         row {
-            cell(JBTabbedPane().apply {
-                accessibleContext.accessibleName = "Indent Spectrum settings"
-                addTab("Appearance", appearance())
-                addTab("Files and languages", filters())
-            }).align(AlignX.FILL)
+            cell(
+                JBTabbedPane().apply {
+                    accessibleContext.accessibleName = "Indent Spectrum settings"
+                    addTab("Appearance", appearance())
+                    addTab("Files and languages", filters())
+                },
+            ).align(AlignX.FILL)
         }
     }
 
@@ -103,7 +104,9 @@ private class SettingsForm {
         }
         row("Custom colors") {
             cell(custom).align(AlignX.FILL)
-                .comment("Comma-separated AARRGGBB values. Enter the mixed whitespace color first, then at least two indent colors.")
+                .comment(
+                    "Comma-separated AARRGGBB values. Enter the mixed whitespace color first, then at least two indent colors.",
+                )
         }
         row("Opacity") {
             label("Transparent")
@@ -230,7 +233,9 @@ private class SettingsForm {
             throw ConfigurationException("Enter a fixed guide color in AARRGGBB format.")
         }
         if (options.palette == Palette.CUSTOM && parsePalette(options.customPalette) == null) {
-            throw ConfigurationException("Enter the mixed whitespace color and at least two indent colors in AARRGGBB format.")
+            throw ConfigurationException(
+                "Enter the mixed whitespace color and at least two indent colors in AARRGGBB format.",
+            )
         }
         return options
     }

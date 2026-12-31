@@ -32,12 +32,13 @@ internal data class PaintFrame(
     val active: ActiveIndent? = null,
 )
 
-internal fun SpectrumOptions.paintFrame(
-    stamp: Long,
-    lines: Map<Int, PaintLine>,
-    colors: SpectrumColors,
-) = PaintFrame(
-    stamp, lines, colors, indicatorStyle, lineWidth, activeLineWidth,
+internal fun SpectrumOptions.paintFrame(stamp: Long, lines: Map<Int, PaintLine>, colors: SpectrumColors) = PaintFrame(
+    stamp,
+    lines,
+    colors,
+    indicatorStyle,
+    lineWidth,
+    activeLineWidth,
     if (highlightActiveIndent) colors.emphasized(activeOpacity) else colors,
 )
 
@@ -156,7 +157,10 @@ internal class WrapPainter : CustomHighlighterRenderer {
             val start = editor.visualPositionToXY(from)
             val end = editor.visualPositionToXY(to)
             if (start.y == end.y) {
-                selected.append(Rectangle(minOf(start.x, end.x), start.y, kotlin.math.abs(end.x - start.x), height), false)
+                selected.append(
+                    Rectangle(minOf(start.x, end.x), start.y, kotlin.math.abs(end.x - start.x), height),
+                    false,
+                )
             } else {
                 selected.append(Rectangle(start.x, start.y, clip.x + clip.width - start.x, height), false)
                 selected.append(Rectangle(clip.x, start.y + height, clip.width, end.y - start.y - height), false)

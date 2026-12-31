@@ -64,8 +64,12 @@ class HighlightingTest {
             }
         }
         val result = visibleLines(
-            stub<Project> { name, _ -> error(name) }, document, rows, 4,
-            SpectrumOptions(), remote = true,
+            stub<Project> { name, _ -> error(name) },
+            document,
+            rows,
+            4,
+            SpectrumOptions(),
+            remote = true,
         )
         check(result.keys == rows && result.values.all { it.ranges.single().level == 0 })
         check(visited.all { it in 79_904..80_040 })
@@ -73,7 +77,9 @@ class HighlightingTest {
 
     @Test
     fun vueTemplateScriptAndStyleCanUseDifferentSteps() {
-        val source = "<template>\n    <div/>\n</template>\n<script>\n  if (ok) {\n    run()\n  }\n</script>\n<style>\n    a {}\n</style>"
+        val source = "<template>\n    <div/>\n</template>\n" +
+            "<script>\n  if (ok) {\n    run()\n  }\n</script>\n" +
+            "<style>\n    a {}\n</style>"
         val rows = LineLayout(document(source), 4, 4, SpectrumOptions())
         check(rows.line(1)!!.ranges.single().level == 0)
         check(rows.line(4)!!.ranges.single().level == 0)
@@ -122,6 +128,10 @@ class HighlightingTest {
     fun fixedAndMixedIndentationAreSelectable() {
         val source = "root\n  outer\n      inner"
         check(layout(source).line(2)!!.ranges.map { it.level } == listOf(0, 1))
-        check(layout(source, SpectrumOptions(adaptiveIndent = false)).line(2)!!.ranges.map { it.level } == listOf(0, 1, 2))
+        check(
+            layout(source, SpectrumOptions(adaptiveIndent = false)).line(2)!!.ranges.map {
+                it.level
+            } == listOf(0, 1, 2),
+        )
     }
 }

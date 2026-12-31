@@ -35,8 +35,8 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v6.5.0
-      - name: Test and package
-        run: ./gradlew --stacktrace test buildPlugin
+      - name: Lint Kotlin, test and package
+        run: ./gradlew --stacktrace ktlintCheck test buildPlugin
       - name: Verify against the pinned WebStorm release
         run: ./gradlew --stacktrace verifyPlugin
       - name: Prepare update feed and plugin ZIP

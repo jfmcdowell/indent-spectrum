@@ -9,8 +9,9 @@ private fun nextColumn(column: Int, char: Char, tabSize: Int): Int = when (char)
     else -> column
 }
 
-internal fun columns(prefix: CharSequence, tabSize: Int): Int =
-    prefix.fold(0) { column, char -> nextColumn(column, char, tabSize) }
+internal fun columns(prefix: CharSequence, tabSize: Int): Int = prefix.fold(0) { column, char ->
+    nextColumn(column, char, tabSize)
+}
 
 // The caller supplies only leading spaces and tabs. Either ordering is a visual mix.
 internal fun mixedIndent(text: CharSequence, start: Int, end: Int): Boolean {

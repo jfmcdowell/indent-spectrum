@@ -3,6 +3,16 @@ Copyright (c) 2026 jfmcdowell
 Distributed under the MIT License. See LICENSE.
 Source: https://github.com/jfmcdowell/indent-spectrum
 
-Inspired by Indent Rainbow by dima74 and contributors
-(https://github.com/dima74/intellij-indent-rainbow).
-Indent Spectrum is a separate project and is not an official release of Indent Rainbow.
+Acknowledgments
+
+Indent Spectrum draws inspiration from the following projects.
+
+- Indent Rainbow for VS Code by Hans Raaf (oderwat) and contributors
+  https://github.com/oderwat/vscode-indent-rainbow
+- Indent Rainbow for JetBrains by dima74 and contributors
+  https://github.com/dima74/intellij-indent-rainbow
+- Zed by the Zed team and contributors, for independent guide and background
+  controls and active block emphasis
+  https://zed.dev/docs/reference/all-settings#indent-guides
+
+Indent Spectrum is an independent project.

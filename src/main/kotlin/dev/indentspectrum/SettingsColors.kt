@@ -2,8 +2,8 @@ package dev.indentspectrum
 
 import com.intellij.openapi.editor.DefaultLanguageHighlighterColors
 import com.intellij.openapi.editor.colors.ColorKey
-import com.intellij.openapi.editor.colors.TextAttributesKey
 import com.intellij.openapi.editor.colors.EditorColorsScheme
+import com.intellij.openapi.editor.colors.TextAttributesKey
 import com.intellij.openapi.fileTypes.PlainSyntaxHighlighter
 import com.intellij.openapi.options.colors.AttributesDescriptor
 import com.intellij.openapi.options.colors.ColorDescriptor
@@ -14,11 +14,7 @@ import kotlin.math.roundToInt
 
 internal const val DEFAULT_CUSTOM = "58FF465D, 305CB4FF, 3038DAC4, 30AFD96A, 30FFC35C, 30FF8299, 30BC91FF"
 
-internal data class SpectrumColors(
-    val levels: List<Color>,
-    val mixed: Color,
-    val guides: List<Color> = levels,
-) {
+internal data class SpectrumColors(val levels: List<Color>, val mixed: Color, val guides: List<Color> = levels) {
     fun emphasized(multiplier: Double): SpectrumColors {
         val factor = multiplier.coerceIn(1.0, 4.0)
         return copy(levels = levels.map { it.scaled(factor) }, guides = guides.map { it.scaled(factor) })
@@ -127,8 +123,9 @@ internal class SpectrumColorSettingsPage : ColorSettingsPage {
         ColorDescriptor(label, key, ColorDescriptor.Kind.BACKGROUND_WITH_TRANSPARENCY)
     }.toTypedArray()
 
-    override fun getAdditionalHighlightingTagToColorKeyMap() =
-        entries.mapIndexed { i, (_, key) -> "band$i" to key }.toMap()
+    override fun getAdditionalHighlightingTagToColorKeyMap() = entries.mapIndexed { i, (_, key) ->
+        "band$i" to key
+    }.toMap()
 
     override fun getDemoText() = entries.mapIndexed { i, (label, _) ->
         "<band$i>    </band$i> $label"

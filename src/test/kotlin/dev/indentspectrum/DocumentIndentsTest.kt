@@ -14,7 +14,9 @@ class DocumentIndentsTest {
                 "getLineStartOffset" -> if (line == 0) {
                     parentReads++
                     0
-                } else 4
+                } else {
+                    4
+                }
                 "getLineEndOffset" -> if (line == 0) 3 else content.length
                 else -> error(name)
             }

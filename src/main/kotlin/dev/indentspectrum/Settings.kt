@@ -17,15 +17,22 @@ import java.util.concurrent.CopyOnWriteArrayList
 
 // XML serialization uses toString(). Keep the previous labels so existing preview settings still load.
 internal enum class Palette(val title: String, private val storageName: String = title) {
-    THEME("Follow IDE Theme"), PASTEL("Lagoon", "Pastel"), CLASSIC("Ember", "Classic"),
-    CUSTOM("Custom"), SCHEME("Editor color scheme");
+    THEME("Follow IDE Theme"),
+    PASTEL("Lagoon", "Pastel"),
+    CLASSIC("Ember", "Classic"),
+    CUSTOM("Custom"),
+    SCHEME("Editor color scheme"),
+    ;
 
     override fun toString() = storageName
 }
 
 // Keep BANDS and LINES as serialized values for existing installations.
 internal enum class IndicatorStyle(val bands: Boolean, val lines: Boolean) {
-    BANDS(true, false), LINES(false, true), BOTH(true, true), NONE(false, false)
+    BANDS(true, false),
+    LINES(false, true),
+    BOTH(true, true),
+    NONE(false, false),
 }
 
 internal data class SpectrumOptions(
@@ -64,8 +71,11 @@ private fun masks(source: String) = source.split(',', ';')
     .filter { it.isNotEmpty() }
     .map(::WildcardFileNameMatcher)
 
-private fun List<WildcardFileNameMatcher>.matchesAny(names: Array<out String>): Boolean =
-    any { pattern -> pattern.pattern == "*" || names.any { pattern.acceptsCharSequence(it.lowercase()) } }
+private fun List<WildcardFileNameMatcher>.matchesAny(names: Array<out String>): Boolean = any { pattern ->
+    pattern.pattern ==
+        "*" ||
+        names.any { pattern.acceptsCharSequence(it.lowercase()) }
+}
 
 @Service(Service.Level.APP)
 @State(name = "IndentSpectrum", storages = [Storage("indent-spectrum.xml")])

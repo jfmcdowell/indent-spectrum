@@ -55,7 +55,10 @@ class IndentationTest {
     @Test
     fun limitsLookbackAndSkipsBlanks() {
         var calls = 0
-        val bands = bandsFor(1_000_000, 6, 2) { calls++; -1 }
+        val bands = bandsFor(1_000_000, 6, 2) {
+            calls++
+            -1
+        }
         check(calls == 96 && bands.level(5) == 2)
         check(leadingColumns(" \t ", 0, 3, 4) == -1)
         check(leadingColumns(" \t x", 0, 4, 4) == 5)

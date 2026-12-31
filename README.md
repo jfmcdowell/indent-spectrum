@@ -47,6 +47,8 @@ Use file masks such as `*.ts; *.js` and language names or wildcards such as `Typ
 
 ## Contributing
 
+[Report security vulnerabilities privately](SECURITY.md).
+
 Write issues yourself in your own words. Disclose any AI assistance and its extent in your pull request description. See the [contribution guidelines](CONTRIBUTING.md) before [opening an issue](https://github.com/jfmcdowell/indent-spectrum/issues/new/choose) or submitting a change.
 
 ## Development
@@ -54,7 +56,7 @@ Write issues yourself in your own words. Disclose any AI assistance and its exte
 The target is WebStorm 2026.3.2 with JDK 25. On macOS, if only the system Java stub is available, the wrapper uses the runtime bundled with `/Applications/WebStorm.app`. An explicit `JAVA_HOME` takes precedence.
 
 ```sh
-./gradlew test buildPlugin
+./gradlew ktlintCheck test buildPlugin
 ./gradlew runIde
 ```
 
@@ -76,9 +78,20 @@ JetBrains Client uses the editor tab width as the fallback indentation step.
 
 For a manual check, open a split editor, change colors and toggle the plugin. Edit and undo whitespace, fold a block, scroll through a wrapped line, and switch themes. Check a custom palette after restarting.
 
-## License and credits
+## License
 
-Indent Spectrum is distributed under the [MIT License](LICENSE). It is a separate project inspired by [Indent Rainbow](https://github.com/dima74/intellij-indent-rainbow) by dima74 and contributors. See [NOTICE](NOTICE) for attribution.
+Indent Spectrum is distributed under the [MIT License](LICENSE).
+
+## Acknowledgments
+
+Two projects inspired Indent Spectrum’s approach to coloring indentation by depth.
+
+- [Indent Rainbow for VS Code](https://github.com/oderwat/vscode-indent-rainbow) by Hans Raaf (oderwat) and contributors
+- [Indent Rainbow for JetBrains](https://github.com/dima74/intellij-indent-rainbow) by dima74 and contributors
+
+[Zed’s indent guides](https://zed.dev/docs/reference/all-settings#indent-guides) inspired the independent controls for vertical guides and background bands, along with the emphasis on the active block.
+
+These credits are also included in the plugin’s [NOTICE](NOTICE).
 
 ## Updates from GitHub Releases
 

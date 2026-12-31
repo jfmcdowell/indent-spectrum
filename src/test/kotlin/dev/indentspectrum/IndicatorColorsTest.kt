@@ -23,8 +23,13 @@ class IndicatorColorsTest {
     @Test
     fun fixedGuidesRespectOpacityWithoutChangingBands() {
         val options = SpectrumOptions(
-            palette = Palette.PASTEL, indicatorStyle = IndicatorStyle.BOTH, fixedGuideColor = true,
-            guideColor = "400000FF", opacity = 50, highlightActiveIndent = true, activeOpacity = 2.5,
+            palette = Palette.PASTEL,
+            indicatorStyle = IndicatorStyle.BOTH,
+            fixedGuideColor = true,
+            guideColor = "400000FF",
+            opacity = 50,
+            highlightActiveIndent = true,
+            activeOpacity = 2.5,
         )
         val colors = options.colors(dark)
         check(colors.guides.single() == Color(0, 0, 255, 128))

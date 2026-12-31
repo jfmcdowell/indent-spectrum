@@ -1,0 +1,8 @@
+# Normalize text in Git and match the working-tree endings in .editorconfig.
+* text=auto eol=lf
+gradlew text eol=lf
+*.bat text eol=crlf
+
+*.jar binary
+*.zip binary
+*.png binary

@@ -5,10 +5,11 @@ import com.intellij.openapi.editor.Document
 import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.project.Project
 
-internal fun SpectrumOptions.allows(lineCount: Int, readOnly: Boolean, vararg names: String): Boolean =
-    enabled && (indicatorStyle != IndicatorStyle.NONE || highlightMixed) &&
-        (maxLines <= 0 || lineCount <= maxLines) &&
-        (!readOnly || highlightReadOnly) && acceptsFileType(*names)
+internal fun SpectrumOptions.allows(lineCount: Int, readOnly: Boolean, vararg names: String): Boolean = enabled &&
+    (indicatorStyle != IndicatorStyle.NONE || highlightMixed) &&
+    (maxLines <= 0 || lineCount <= maxLines) &&
+    (!readOnly || highlightReadOnly) &&
+    acceptsFileType(*names)
 
 // One cancellable read per visible snapshot. Remote editors use their local tab width.
 internal fun visibleLines(

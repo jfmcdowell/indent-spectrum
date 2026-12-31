@@ -39,7 +39,12 @@ class SettingsTest {
             val loaded = XmlSerializer.deserialize(xml, SpectrumOptions::class.java)
             check(loaded.indicatorStyle == IndicatorStyle.LINES && loaded.activeOpacity == 2.0)
             check(loaded.palette.title == title && !loaded.highlightMixed)
-            check(XmlSerializer.serialize(loaded).getChildren("option").none { it.getAttributeValue("name") == "cornerRadius" })
+            check(
+                XmlSerializer.serialize(loaded).getChildren("option").none {
+                    it.getAttributeValue("name") ==
+                        "cornerRadius"
+                },
+            )
         }
     }
 

@@ -55,13 +55,15 @@ class WrapPainterTest {
     @Test
     fun paintsOnlyVirtualIndentWhenFirstRowIsOffscreen() {
         val image = paint(frame, visibleRow = 1)
-        for (y in 0 until 30) for (x in 0 until 100) {
-            val expected = when {
-                y !in 10..19 || x >= 32 -> 0
-                x < 16 -> Color.BLUE.rgb
-                else -> Color.GREEN.rgb
+        for (y in 0 until 30) {
+            for (x in 0 until 100) {
+                val expected = when {
+                    y !in 10..19 || x >= 32 -> 0
+                    x < 16 -> Color.BLUE.rgb
+                    else -> Color.GREEN.rgb
+                }
+                check(image.getRGB(x, y) == expected)
             }
-            check(image.getRGB(x, y) == expected)
         }
     }
 
@@ -115,7 +117,9 @@ class WrapPainterTest {
         val mixed = normal.copy(ranges = listOf(PaintBand(0, 6, -1)))
         for (style in IndicatorStyle.entries) {
             val snapshot = frame.copy(
-                lines = mapOf(0 to mixed), colors = frame.colors.copy(mixed = Color.ORANGE), indicatorStyle = style,
+                lines = mapOf(0 to mixed),
+                colors = frame.colors.copy(mixed = Color.ORANGE),
+                indicatorStyle = style,
             )
             val image = paint(snapshot)
             check(image.getRGB(0, 0) == Color.ORANGE.rgb)
@@ -131,8 +135,11 @@ class WrapPainterTest {
     fun combinedGuidesAndBandsNeverOverlapEvenOnWrappedAndEmptyRows() {
         val guide = Color(255, 0, 0, 64)
         val options = SpectrumOptions(
-            indicatorStyle = IndicatorStyle.BOTH, lineWidth = 2, activeLineWidth = 4,
-            highlightActiveIndent = true, activeOpacity = 1.5,
+            indicatorStyle = IndicatorStyle.BOTH,
+            lineWidth = 2,
+            activeLineWidth = 4,
+            highlightActiveIndent = true,
+            activeOpacity = 1.5,
         )
         val colors = frame.colors.copy(guides = listOf(guide))
         val snapshot = options.paintFrame(1, frame.lines, colors).copy(active = ActiveIndent(1, 0..0))

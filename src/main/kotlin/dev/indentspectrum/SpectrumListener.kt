@@ -43,7 +43,9 @@ import kotlinx.coroutines.launch
 import java.beans.PropertyChangeListener
 import java.util.concurrent.atomic.AtomicBoolean
 
-internal class ToggleSpectrum : ToggleAction(), DumbAware {
+internal class ToggleSpectrum :
+    ToggleAction(),
+    DumbAware {
     override fun getActionUpdateThread() = ActionUpdateThread.BGT
     override fun isSelected(e: AnActionEvent) = SpectrumSettings.get().state.enabled
     override fun setSelected(e: AnActionEvent, state: Boolean) {
@@ -55,7 +57,9 @@ internal class ToggleSpectrum : ToggleAction(), DumbAware {
 // Compare with Clipboard can create writable diff panes. Read-only status alone is insufficient.
 internal fun supportsEditor(kind: EditorKind) = kind == EditorKind.MAIN_EDITOR
 
-internal class SpectrumListener : EditorFactoryListener, DynamicPluginListener {
+internal class SpectrumListener :
+    EditorFactoryListener,
+    DynamicPluginListener {
     override fun pluginLoaded(pluginDescriptor: IdeaPluginDescriptor) {
         if (pluginDescriptor.pluginId.idString == "dev.indentspectrum") {
             EditorFactory.getInstance().allEditors.forEach(::attach)
@@ -123,26 +127,35 @@ private class SpectrumView(private val editor: Editor, private val scope: Corout
 
     fun listen() {
         SpectrumSettings.get().onChange(this) { schedule() }
-        editor.caretModel.addCaretListener(object : CaretListener {
-            override fun caretPositionChanged(event: CaretEvent) {
-                val frame = painter.frame ?: return
-                if (!SpectrumSettings.get().state.highlightActiveIndent) return
-                if (frame.stamp != editor.document.modificationStamp || editor.isDisposed) return
-                val updated = withActiveIndent(frame)
-                if (updated !== frame) {
-                    painter.frame = updated
-                    editor.contentComponent.repaint(editor.scrollingModel.visibleArea)
+        editor.caretModel.addCaretListener(
+            object : CaretListener {
+                override fun caretPositionChanged(event: CaretEvent) {
+                    val frame = painter.frame ?: return
+                    if (!SpectrumSettings.get().state.highlightActiveIndent) return
+                    if (frame.stamp != editor.document.modificationStamp || editor.isDisposed) return
+                    val updated = withActiveIndent(frame)
+                    if (updated !== frame) {
+                        painter.frame = updated
+                        editor.contentComponent.repaint(editor.scrollingModel.visibleArea)
+                    }
                 }
-            }
-        }, this)
+            },
+            this,
+        )
         editor.scrollingModel.addVisibleAreaListener({ schedule() }, this)
         editor.document.addPropertyChangeListener(writableListener)
-        editor.document.addDocumentListener(object : DocumentListener {
-            override fun documentChanged(event: DocumentEvent) = schedule()
-        }, this)
-        (editor.foldingModel as? FoldingModelEx)?.addListener(object : FoldingListener {
-            override fun onFoldProcessingEnd() = schedule()
-        }, this)
+        editor.document.addDocumentListener(
+            object : DocumentListener {
+                override fun documentChanged(event: DocumentEvent) = schedule()
+            },
+            this,
+        )
+        (editor.foldingModel as? FoldingModelEx)?.addListener(
+            object : FoldingListener {
+                override fun onFoldProcessingEnd() = schedule()
+            },
+            this,
+        )
         if (!remote) {
             CodeStyleSettingsManager.getInstance(project).subscribe({ schedule() }, this)
         }
@@ -176,12 +189,16 @@ private class SpectrumView(private val editor: Editor, private val scope: Corout
         val type = file?.fileType
         val names = listOfNotNull(type?.name, type?.displayName, file?.name, file?.extension).toTypedArray()
         // Keep filename patterns separate from language names. Plain file types may lack a Language.
-        val language = if (!remote && file != null && options.enabled &&
+        val language = if (!remote &&
+            file != null &&
+            options.enabled &&
             (options.includedLanguages.isNotBlank() || options.excludedHighlightLanguages.isNotBlank())
         ) {
             // Template files may be identified as HTML until project language substitution.
             readAction { if (file.isValid) LanguageUtil.getLanguageForPsi(project, file) else null }
-        } else (type as? LanguageFileType)?.language
+        } else {
+            (type as? LanguageFileType)?.language
+        }
         val languages = listOfNotNull(language?.id, language?.displayName, type?.name, type?.displayName).toTypedArray()
         val readOnly = editor.isViewer || !document.isWritable || file?.isWritable == false
         if (!options.allows(document.lineCount, readOnly, *names) || !options.allowsLanguage(*languages)) {
@@ -201,15 +218,22 @@ private class SpectrumView(private val editor: Editor, private val scope: Corout
             if (line in 0 until document.lineCount) lines.add(line)
         }
         val result = readAction {
-            if (document.modificationStamp != stamp) null
-            else visibleLines(project, document, lines, tab, options, remote)
+            if (document.modificationStamp != stamp) {
+                null
+            } else {
+                visibleLines(project, document, lines, tab, options, remote)
+            }
         } ?: return
         val colors = options.colors(editor.colorsScheme)
         if (disposed || editor.isDisposed || project.isDisposed || document.modificationStamp != stamp) return
         if (marker?.isValid != true) {
             marker?.dispose()
             marker = editor.markupModel.addRangeHighlighter(
-                0, document.textLength, HighlighterLayer.FIRST, TextAttributes(), HighlighterTargetArea.EXACT_RANGE,
+                0,
+                document.textLength,
+                HighlighterLayer.FIRST,
+                TextAttributes(),
+                HighlighterTargetArea.EXACT_RANGE,
             ).apply {
                 isGreedyToLeft = true
                 isGreedyToRight = true
