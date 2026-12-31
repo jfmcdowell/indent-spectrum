@@ -37,6 +37,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6.5.0
       - name: Lint Kotlin, test and package
         run: ./gradlew --stacktrace ktlintCheck test buildPlugin
+      - name: Test settings in WebStorm
+        timeout-minutes: 15
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew --stacktrace testUi
       - name: Verify against the pinned WebStorm release
         run: ./gradlew --stacktrace verifyPlugin
       - name: Prepare update feed and plugin ZIP
@@ -48,6 +51,7 @@ jobs:
             args+=(--tag "$GITHUB_REF_NAME")
           fi
           python3 .github/scripts/prepare_release.py build/distributions/*.zip "${args[@]}"
+          (cd build/release && sha256sum --strict --check SHA256SUMS)
       - name: Retain release assets
         if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
         uses: actions/upload-artifact@v7.0.2
@@ -75,6 +79,9 @@ jobs:
         with:
           name: release-assets
           path: release
+      - name: Verify downloaded release assets
+        working-directory: release
+        run: sha256sum --strict --check SHA256SUMS
       - name: Publish verified assets to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -86,4 +93,4 @@ jobs:
           fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             --verify-tag --generate-notes --title "Indent Spectrum $GITHUB_REF_NAME" \
-            "${options[@]}" release/*.zip release/updatePlugins.xml
+            "${options[@]}" release/*.zip release/updatePlugins.xml release/SHA256SUMS

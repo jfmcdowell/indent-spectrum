@@ -62,13 +62,19 @@ The target is WebStorm 2026.3.2 with JDK 25. On macOS, if only the system Java s
 
 The ZIP goes in `build/distributions/`. Pass `-PwebstormPath=/path/to/IDE` for another installation. Use `./gradlew verifyPlugin` for compatibility and `./gradlew runIdeRemote` for JetBrains Client.
 
+## Scheduled compatibility checks
+
+The **WebStorm compatibility** workflow runs Mondays at 06:23 UTC and on manual dispatch. It builds against the pinned SDK and verifies that ZIP against the latest stable WebStorm and the newest EAP when its build number is higher. The run summary lists the targets and the artifact contains Plugin Verifier reports. This check never publishes a release or changes the SDK.
+
+To reproduce a run, copy its comma-separated targets into `./gradlew verifyPlugin -PverificationTargets=2026.3.2`. Without the property, verification uses the build IDE.
+
 ## WebStorm UI test
 
 Run `./gradlew testUi` with a graphical desktop available. The [JetBrains Starter and Driver](https://plugins.jetbrains.com/docs/intellij/integration-tests-intro.html) suite launches WebStorm with a temporary project, installs the built plugin ZIP and closes the IDE after the test. The first run may download the target IDE and test dependencies.
 
 The test creates the plugin's settings form inside WebStorm, checks combined bands and guides, fixed color and the mixed whitespace tint and resets the form without saving. It exercises the Swing controls directly. Opening the page from the Settings tree and checking editor rendering remain manual checks.
 
-The UI suite runs separately from `test` and `buildPlugin`. See `build/reports/tests/testUi/index.html` for the test report.
+CI runs the UI suite under Xvfb on pull requests, pushes to main, release tags and manual verification runs. A failing UI test blocks publication. Locally, run it separately from `test` and `buildPlugin`. See `build/reports/tests/testUi/index.html` for the test report.
 
 ## Behavior and limits
 
@@ -105,11 +111,15 @@ If you installed the ZIP from disk, select **Installed → Indent Spectrum → A
 
 The stable feed excludes GitHub prereleases. To try a preview, install its ZIP from the release page.
 
+### Verify a download
+
+For releases that include `SHA256SUMS`, download it alongside the ZIP and `updatePlugins.xml` from the same release. In that directory, run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum --check SHA256SUMS` on Linux. Both files should report `OK`. These checks detect corrupted downloads. They do not authenticate the publisher.
+
 ### Preparing a release
 
 The **Verify and release plugin** workflow scans Git history with Gitleaks before running tests, building the ZIP and checking WebStorm compatibility. A finding blocks the build and release. To run the same check locally, use `gitleaks git --log-opts="--all HEAD" --redact --no-banner .` with Gitleaks 8.30.1.
 
-Run the workflow manually from **Actions → Verify and release plugin → Run workflow** to download the `release-assets` artifact without publishing. Extract the artifact to get the installable ZIP and `updatePlugins.xml`.
+Run the workflow manually from **Actions → Verify and release plugin → Run workflow** to download the `release-assets` artifact without publishing. Extract the artifact to get the installable ZIP, `updatePlugins.xml` and `SHA256SUMS`.
 
 1. Set the version in `build.gradle.kts` and update the change notes in `src/main/resources/META-INF/plugin.xml`. Commit the changes and push the release commit.
 2. Tag that commit with `v` followed by the exact packaged version. For example, `v1.0.0` creates a stable release. Both `v0.2.3-preview` and `v0.2.3-preview.1` create prereleases.

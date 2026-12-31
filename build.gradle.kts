@@ -47,7 +47,16 @@ intellijPlatform {
         ideaVersion { sinceBuild = providers.gradleProperty("pluginSinceBuild") }
     }
     pluginVerification {
-        ides { current() }
+        ides {
+            val targets = providers.gradleProperty("verificationTargets").orNull
+            if (targets == null) {
+                current()
+            } else {
+                targets.split(",").forEach { target ->
+                    if (target == platformVersion && localIde == null) current() else create("WS", target)
+                }
+            }
+        }
     }
 }
 

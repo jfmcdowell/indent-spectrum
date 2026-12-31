@@ -1,6 +1,7 @@
 """Build a JetBrains update feed from the exact ZIP verified by Gradle."""
 
 import argparse
+import hashlib
 import io
 from pathlib import Path
 import re
@@ -51,6 +52,10 @@ def prepare(archive, repository, tag, output):
     output.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(archive, output / filename)
     ET.ElementTree(feed).write(output / "updatePlugins.xml", encoding="utf-8", xml_declaration=True)
+    with (output / "SHA256SUMS").open("w", encoding="ascii", newline="\n") as manifest:
+        for asset in (filename, "updatePlugins.xml"):
+            digest = hashlib.sha256((output / asset).read_bytes()).hexdigest()
+            manifest.write(f"{digest}  {asset}\n")
     print(f"Prepared {expected} for {url}")
 
 
