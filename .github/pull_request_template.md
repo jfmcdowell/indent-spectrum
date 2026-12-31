@@ -1,6 +1,6 @@
 ## What changed and why?
 
-<!-- Link a related issue if there is one. -->
+<!-- Use Refs: #123 to link a related issue or Fixes #123 to close it on merge. -->
 
 ## How did you verify it?
 

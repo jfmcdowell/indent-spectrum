@@ -28,6 +28,7 @@ jobs:
       - name: Check the squash commit title
         if: github.event_name == 'pull_request'
         env:
+          COMMITLINT_PR_TITLE: 'true'
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: printf '%s (#%s)\n' "$PR_TITLE" "$PR_NUMBER" | pnpm exec commitlint --verbose

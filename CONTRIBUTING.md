@@ -22,6 +22,16 @@ Review the entire change yourself. You are responsible for the submitted work an
 
 Use `type(scope): short description`, for example `fix(rendering): keep guides aligned across soft wraps`. Start the description in lowercase and omit the final period. Limit the header and each body line to 100 characters. Leave a blank line before the body and footer.
 
+For `fix` and `feat` commits, link the related GitHub issue when one exists. A missing reference produces a warning and still allows the commit. Other commit types and PR titles skip this warning. The automatic squash suffix `(#123)` identifies the PR and does not count as an issue reference.
+
+```text
+fix(rendering): keep guides aligned across soft wraps
+
+Refs: #123
+```
+
+In the PR description, use `Refs: #123` to link a related issue or `Fixes #123` to close it on merge. You can use the same wording in a commit footer.
+
 Choose a type from `chore`, `ci`, `docs`, `feat`, `fix`, `refactor`, `revert`, `style` or `test`. Use the scope of the area being changed, including for tests and documentation.
 
 | Scope | Use for |

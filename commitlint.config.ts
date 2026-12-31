@@ -7,7 +7,29 @@ const config = {
       headerCorrespondence: ['type', 'scope', 'subject'],
     },
   },
+  plugins: [
+    {
+      rules: {
+        'github-issue': ({ type, header, references }: {
+          type: string | null;
+          header: string;
+          references: readonly unknown[];
+        }) => {
+          if (type !== 'fix' && type !== 'feat') return [true];
+
+          // GitHub appends the PR number to squash titles.
+          const hasPrSuffix = / \(#\d+\)$/.test(header);
+          return [
+            references.length > (hasPrSuffix ? 1 : 0),
+            'If this change relates to a GitHub issue, add a footer such as Refs: #123',
+          ];
+        },
+      },
+    },
+  ],
   rules: {
+    // PRs link issues in the description, so lint only the title format in that step.
+    'github-issue': [process.env.COMMITLINT_PR_TITLE === 'true' ? 0 : 1, 'always'],
     'body-leading-blank': [1, 'always'],
     'body-max-line-length': [2, 'always', 100],
     'footer-leading-blank': [1, 'always'],
