@@ -1,0 +1,60 @@
+import org.jetbrains.intellij.platform.gradle.tasks.aware.SplitModeAware
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+
+plugins {
+    kotlin("jvm") version "2.5.0"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
+}
+
+group = "dev.indentspectrum"
+version = "0.3.1"
+
+repositories {
+    mavenCentral()
+    intellijPlatform { defaultRepositories() }
+}
+
+val platformVersion = providers.gradleProperty("platformVersion").get()
+val localIde = providers.gradleProperty("webstormPath").orNull
+    ?: file("/Applications/WebStorm.app").takeIf { it.isDirectory }?.absolutePath
+
+dependencies {
+    intellijPlatform {
+        if (localIde != null) local(localIde) else webstorm(platformVersion)
+    }
+    // Starter can bring in the Vintage engine alongside Jupiter.
+    testUiRuntimeOnly("junit:junit:4.13.2")
+    testImplementation(platform("org.junit:junit-bom:5.14.4"))
+    testImplementation(kotlin("test-junit5"))
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+kotlin {
+    jvmToolchain(25)
+    // WebStorm 263 supplies Kotlin 2.4 at runtime.
+    compilerOptions {
+        apiVersion.set(KotlinVersion.KOTLIN_2_4)
+        // Inherit IDE listener defaults without generating bridges to deprecated and experimental methods.
+        jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
+    }
+}
+
+intellijPlatform {
+    pluginConfiguration {
+        ideaVersion { sinceBuild = providers.gradleProperty("pluginSinceBuild") }
+    }
+    pluginVerification {
+        ides { current() }
+    }
+}
+
+tasks.test { useJUnitPlatform() }
+
+val runIdeRemote by intellijPlatformTesting.runIde.registering {
+    splitMode = true
+    pluginInstallationTarget = SplitModeAware.PluginInstallationTarget.FRONTEND
+}
+
+tasks.processResources { from(listOf("LICENSE", "NOTICE")) { into("META-INF") } }

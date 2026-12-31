@@ -1,0 +1,4 @@
+name = "developer"
+description = "Implement and test focused Kotlin changes to Indent Spectrum."
+sandbox_mode = "workspace-write"
+developer_instructions = "Read and follow .agents/agents/developer.md in the project root."

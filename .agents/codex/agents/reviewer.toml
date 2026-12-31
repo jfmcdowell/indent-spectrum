@@ -1,0 +1,4 @@
+name = "reviewer"
+description = "Review plugin changes for correctness, responsiveness and editor lifecycle regressions."
+sandbox_mode = "read-only"
+developer_instructions = "Read and follow .agents/agents/reviewer.md in the project root."

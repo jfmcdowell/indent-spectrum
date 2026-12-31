@@ -1,0 +1,43 @@
+<idea-plugin url="https://github.com/jfmcdowell/indent-spectrum">
+    <id>dev.indentspectrum</id>
+    <name>Indent Spectrum</name>
+    <vendor url="https://github.com/jfmcdowell">jfmcdowell</vendor>
+    <description><![CDATA[
+        <p>Trace nested code blocks with a band of color for each level of indentation.
+        Follow a closing brace back to its opening line, even across blank lines and soft wraps.
+        Indent Spectrum highlights the editor without changing your files.</p>
+        <ul>
+            <li><b>Match your theme.</b> Follow the active editor colors, choose Lagoon or Ember,
+            or build a custom palette. Combine filled bands with vertical guides or use either alone. Preview your changes before applying them.</li>
+            <li><b>Follow the current block.</b> Adjust active guide width and opacity as you move the caret.</li>
+            <li><b>Choose where it runs.</b> Filter by language or file name,
+            or skip files above a line limit.</li>
+        </ul>
+        <p>Open <b>Settings → Editor → Indent Spectrum</b> to customize highlighting.
+        Toggle it from <b>View → Appearance → Indent Spectrum</b>.</p>
+    ]]></description>
+    <change-notes><![CDATA[
+        <p>Version 0.3.1 standardizes the Indent Spectrum package, settings and color scheme names.
+        The plugin ID and update feed are unchanged. If you customized an earlier build,
+        check your appearance and file filters after updating.</p>
+    ]]></change-notes>
+    <depends>com.intellij.modules.platform</depends>
+    <dependencies>
+        <module name="intellij.platform.frontend"/>
+    </dependencies>
+    <extensions defaultExtensionNs="com.intellij">
+        <editorFactoryListener implementation="dev.indentspectrum.SpectrumListener"/>
+        <applicationConfigurable id="dev.indentspectrum.settings" parentId="editor"
+                                 displayName="Indent Spectrum" instance="dev.indentspectrum.SpectrumConfigurable"/>
+        <colorSettingsPage implementation="dev.indentspectrum.SpectrumColorSettingsPage"/>
+    </extensions>
+    <applicationListeners>
+        <listener class="dev.indentspectrum.SpectrumListener" topic="com.intellij.ide.plugins.DynamicPluginListener"/>
+    </applicationListeners>
+    <actions>
+        <action id="IndentSpectrum.Toggle" class="dev.indentspectrum.ToggleSpectrum" text="Indent Spectrum"
+                description="Show colored indentation in editors">
+            <add-to-group group-id="ViewAppearanceGroup" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

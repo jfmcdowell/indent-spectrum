@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest a change to Indent Spectrum.
+body:
+  - type: checkboxes
+    id: authorship
+    attributes:
+      label: Human authorship
+      description: "Use your own words. A short request is fine. See the [contribution policy](https://github.com/jfmcdowell/indent-spectrum/blob/main/CONTRIBUTING.md)."
+      options:
+        - label: I wrote this issue myself without using AI to draft, rewrite or submit it.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe a task that is difficult with the current plugin.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+      description: A small example or screenshot can help explain the change. Remove any private information first.
+    validations:
+      required: true

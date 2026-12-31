@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a problem with Indent Spectrum.
+body:
+  - type: checkboxes
+    id: authorship
+    attributes:
+      label: Human authorship
+      description: "Use your own words. A short report is fine. See the [contribution policy](https://github.com/jfmcdowell/indent-spectrum/blob/main/CONTRIBUTING.md)."
+      options:
+        - label: I wrote this issue myself without using AI to draft, rewrite or submit it.
+          required: true
+  - type: input
+    id: versions
+    attributes:
+      label: IDE build and Indent Spectrum version
+      description: Find the IDE build in Help → About and the plugin version in Settings → Plugins.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the file type, indentation settings and a small example if possible. If it happens intermittently, describe what you were doing.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+      description: Screenshots are welcome. Remove private code, paths and credentials before posting.
+    validations:
+      required: true
