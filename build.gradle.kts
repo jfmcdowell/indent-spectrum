@@ -51,9 +51,11 @@ intellijPlatform {
     }
 }
 
+ktlint { version.set("2.0.0") }
+
 tasks.test { useJUnitPlatform() }
 
-val runIdeRemote by intellijPlatformTesting.runIde.registering {
+intellijPlatformTesting.runIde.register("runIdeRemote") {
     splitMode = true
     pluginInstallationTarget = SplitModeAware.PluginInstallationTarget.FRONTEND
 }

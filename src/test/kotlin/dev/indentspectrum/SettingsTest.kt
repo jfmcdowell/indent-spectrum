@@ -89,10 +89,12 @@ class SettingsTest {
         val scheme = stub<EditorColorsScheme> { name, key ->
             when (name) {
                 "getDefaultBackground" -> Color(0x1e1e2e)
+
                 "getAttributes" -> {
                     val id = (key as TextAttributesKey).externalName
                     attributes[id]?.let { TextAttributes().apply { foregroundColor = it } }
                 }
+
                 else -> error(name)
             }
         }

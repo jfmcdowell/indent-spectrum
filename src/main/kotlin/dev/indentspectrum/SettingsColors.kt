@@ -71,9 +71,13 @@ private object ThemeColors {
 internal fun SpectrumOptions.colors(scheme: EditorColorsScheme): SpectrumColors {
     val base = when (palette) {
         Palette.THEME -> ThemeColors.resolve(scheme)
+
         Palette.PASTEL -> lagoon
+
         Palette.CLASSIC -> ember
+
         Palette.CUSTOM -> parsePalette(customPalette) ?: lagoon
+
         Palette.SCHEME -> SpectrumColors(
             SchemeColors.levels.mapIndexed { index, key -> scheme.getColor(key) ?: lagoon.levels[index] },
             scheme.getColor(SchemeColors.mixed) ?: lagoon.mixed,
