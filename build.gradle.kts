@@ -64,6 +64,11 @@ ktlint { version.set("2.0.0") }
 
 tasks.test { useJUnitPlatform() }
 
+// JetBrains Starter uses MultiRoutingFsPath when unpacking the Linux IDE archive.
+tasks.withType<Test>().configureEach {
+    if (name == "testUi") jvmArgs("--add-exports=java.base/sun.nio.fs=ALL-UNNAMED")
+}
+
 intellijPlatformTesting.runIde.register("runIdeRemote") {
     splitMode = true
     pluginInstallationTarget = SplitModeAware.PluginInstallationTarget.FRONTEND
