@@ -1,0 +1,8 @@
+<idea-plugin>
+    <id>dev.indentspectrum.visual</id>
+    <name>Indent Spectrum Visual Test Probe</name>
+    <version>1</version>
+    <vendor>Indent Spectrum</vendor>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>dev.indentspectrum</depends>
+</idea-plugin>

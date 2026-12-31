@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7.0.1
@@ -37,9 +37,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6.5.0
       - name: Lint Kotlin, test and package
         run: ./gradlew --stacktrace ktlintCheck test buildPlugin
-      - name: Test settings in WebStorm
+      - name: Test settings and editor rendering in WebStorm
         timeout-minutes: 15
-        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew --stacktrace testUi
+        env:
+          SPECTRUM_VISUAL_TEST: 'true'
+        run: xvfb-run -a -s "-screen 0 1920x1080x24 -dpi 96 -nolisten tcp" ./gradlew --stacktrace testUi
+      - name: Retain visual failures
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: visual-differences
+          path: build/reports/visual/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Verify against the pinned WebStorm release
         run: ./gradlew --stacktrace verifyPlugin
       - name: Prepare update feed and plugin ZIP

@@ -68,13 +68,21 @@ The **WebStorm compatibility** workflow runs Mondays at 06:23 UTC and on manual 
 
 To reproduce a run, copy its comma-separated targets into `./gradlew verifyPlugin -PverificationTargets=2026.3.2`. Without the property, verification uses the build IDE.
 
-## WebStorm UI test
+## WebStorm UI and rendering tests
 
-Run `./gradlew testUi` with a graphical desktop available. The [JetBrains Starter and Driver](https://plugins.jetbrains.com/docs/intellij/integration-tests-intro.html) suite launches WebStorm with a temporary project, installs the built plugin ZIP and closes the IDE after the test. The first run may download the target IDE and test dependencies.
+Run `./gradlew testUi` on a graphical desktop. [JetBrains Starter and Driver](https://plugins.jetbrains.com/docs/intellij/integration-tests-intro.html) launch WebStorm with a temporary project, the built plugin ZIP and a separate test probe. The probe is excluded from the distribution. The first run may download the IDE. See `build/reports/tests/testUi/index.html` for results.
 
-The test creates the plugin's settings form inside WebStorm, checks combined bands and guides, fixed color and the mixed whitespace tint and resets the form without saving. It exercises the Swing controls directly. Opening the page from the Settings tree and checking editor rendering remain manual checks.
+The suite checks the settings form and reset behavior, then opens a nested text file. It uses real editor coordinates to check every rendered indentation pixel across two code lines and the blank line between them. It covers filled bands, one-pixel guides, both together, a three-pixel active guide and removal of the renderer when disabled.
 
-CI runs the UI suite under Xvfb on pull requests, pushes to main, release tags and manual verification runs. A failing UI test blocks publication. Locally, run it separately from `test` and `buildPlugin`. See `build/reports/tests/testUi/index.html` for the test report.
+CI also compares the visible indentation area against reviewed PNGs in [baselines](src/testUi/resources/baselines). The test uses Darcula, a fixed palette and a 96 DPI virtual display on Ubuntu 24.04. It waits for the editor markup and requires two consecutive captures matching the reference exactly. Only this Linux check needs screen capture. To reproduce it on a matching Linux desktop, run this command.
+
+```sh
+SPECTRUM_VISUAL_TEST=true xvfb-run -a -s "-screen 0 1920x1080x24 -dpi 96 -nolisten tcp" ./gradlew testUi
+```
+
+Pull requests, pushes to main, tags and manual verification runs use these checks. Failures block release publication. The **visual-differences** artifact contains the actual crop and, when a reference exists, the expected image and a diff with changed pixels marked pink. Local failures write to `build/reports/visual/`.
+
+For an intentional visual change, run **Verify and release plugin** manually on the branch. Review each changed crop against the intended geometry and colors. Copy only approved `<mode>/actual.png` screenshots to `src/testUi/resources/baselines/<mode>.png` and rerun verification. CI never rewrites the references. A mismatch in the `renderer/` subdirectory concerns the geometry and color assertions and cannot be fixed by replacing a screenshot.
 
 ## Behavior and limits
 

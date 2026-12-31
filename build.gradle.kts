@@ -64,9 +64,28 @@ ktlint { version.set("2.0.0") }
 
 tasks.test { useJUnitPlatform() }
 
+// Install the probe alongside the unmodified distribution, only in Starter's temporary IDE.
+val visualProbeJar = tasks.register<Jar>("visualProbeJar") {
+    archiveFileName.set("visual-probe.jar")
+    destinationDirectory.set(layout.buildDirectory.dir("test-probe"))
+    from(sourceSets.test.get().output) { include("dev/indentspectrum/visual/**") }
+    from("src/testUi/fixture")
+}
+
+val visualProbe = tasks.register<Zip>("visualProbe") {
+    archiveFileName.set("visual-probe.zip")
+    destinationDirectory.set(layout.buildDirectory.dir("test-probe"))
+    into("visual-probe/lib") { from(visualProbeJar) }
+}
+
 // JetBrains Starter uses MultiRoutingFsPath when unpacking the Linux IDE archive.
 tasks.withType<Test>().configureEach {
-    if (name == "testUi") jvmArgs("--add-exports=java.base/sun.nio.fs=ALL-UNNAMED")
+    if (name == "testUi") {
+        jvmArgs("--add-exports=java.base/sun.nio.fs=ALL-UNNAMED")
+        inputs.property("screenshots", providers.environmentVariable("SPECTRUM_VISUAL_TEST").orElse("false"))
+        inputs.file(visualProbe.flatMap { it.archiveFile })
+        systemProperty("visual.probe", visualProbe.get().archiveFile.get().asFile.absolutePath)
+    }
 }
 
 intellijPlatformTesting.runIde.register("runIdeRemote") {
