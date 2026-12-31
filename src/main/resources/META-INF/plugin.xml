@@ -17,9 +17,12 @@
         Toggle it from <b>View → Appearance → Indent Spectrum</b>.</p>
     ]]></description>
     <change-notes><![CDATA[
-        <p>Version 0.3.1 standardizes the Indent Spectrum package, settings and color scheme names.
-        The plugin ID and update feed are unchanged. If you customized an earlier build,
-        check your appearance and file filters after updating.</p>
+        <p>Version 0.3.2 is a maintenance release. Rendering and saved settings are unchanged.</p>
+        <ul>
+            <li>GitHub releases now include SHA-256 checksums for the plugin ZIP and update feed.</li>
+            <li>The bundled NOTICE expands credits for the projects that inspired Indent Spectrum.</li>
+            <li>Automated WebStorm checks now verify bands, guides and active indentation before release.</li>
+        </ul>
     ]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <dependencies>
