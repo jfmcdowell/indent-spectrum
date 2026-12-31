@@ -26,7 +26,7 @@ dependencies {
     }
     // Starter can bring in the Vintage engine alongside Jupiter.
     testUiRuntimeOnly("junit:junit:4.13.2")
-    testImplementation(platform("org.junit:junit-bom:5.14.4"))
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation(kotlin("test-junit5"))
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
